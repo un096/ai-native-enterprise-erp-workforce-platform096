@@ -1,0 +1,60 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+# Secrets marked `sync: false` are asked for in the Render dashboard and never stored in git.
+services:
+  - type: web
+    name: erp-workforce-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: RUN_MIGRATIONS_ON_START
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGIN
+        sync: false
+
+      # MySQL (Aiven or TiDB Cloud free tier)
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_POOL_SIZE
+        value: "5"
+      # Aiven only: upload ca.pem as a Render Secret File, then set
+      # DB_SSL_CA_PATH=/etc/secrets/ca.pem
+      - key: DB_SSL_CA_PATH
+        sync: false
+
+      # LLM (Groq or Gemini, OpenAI-compatible)
+      - key: LLM_PROVIDER
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_TIMEOUT_MS
+        value: "8000"
+      - key: LLM_JSON_MODE
+        value: "true"
+      - key: LLM_REASONING_EFFORT
+        value: low

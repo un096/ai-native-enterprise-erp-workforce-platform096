@@ -1,0 +1,10 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.pem
+npm-debug.log*
+_legacy_v1.1/

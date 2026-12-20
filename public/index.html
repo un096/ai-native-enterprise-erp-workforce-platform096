@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ERP · AI Leave Assistant</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">ERP Workforce · <span>AI Leave Assistant</span></div>
+    <div class="right">
+      <span id="health" class="badge">checking…</span>
+      <span id="who" class="who hidden"></span>
+      <button id="logout" class="ghost hidden">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login -->
+    <section id="login-view" class="card narrow">
+      <h1>Sign in</h1>
+      <p class="muted">Demo accounts from <code>npm run seed</code>.</p>
+      <div class="quick">
+        <button data-email="arun@erp.local">Arun · employee</button>
+        <button data-email="kiran@erp.local">Kiran · employee</button>
+        <button data-email="manager@erp.local">Meera · manager</button>
+      </div>
+      <form id="login-form">
+        <label>Email <input id="email" type="email" value="arun@erp.local" required /></label>
+        <label>Password <input id="password" type="password" value="Demo@12345" required /></label>
+        <button type="submit" class="primary">Sign in</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </section>
+
+    <!-- Employee -->
+    <section id="employee-view" class="hidden">
+      <div class="card">
+        <h2>Ask for leave in plain English</h2>
+        <form id="ask-form">
+          <textarea id="message" rows="2" maxlength="1000" placeholder="e.g. Need sick leave this Thursday and Friday">Need sick leave this Thursday and Friday</textarea>
+          <div class="row">
+            <button type="submit" class="primary" id="ask-btn">Check with AI</button>
+            <span class="muted small">The AI only reads your message. Eligibility is checked by fixed rules.</span>
+          </div>
+        </form>
+      </div>
+
+      <div id="result" class="card hidden"></div>
+
+      <div id="manual" class="card hidden">
+        <h3>Manual leave form</h3>
+        <form id="manual-form" class="grid">
+          <label>Start <input id="m-start" type="date" required /></label>
+          <label>End <input id="m-end" type="date" required /></label>
+          <label>Type
+            <select id="m-type"><option>sick</option><option>casual</option><option>earned</option><option>unpaid</option></select>
+          </label>
+          <label>Urgency
+            <select id="m-urgency"><option>medium</option><option>low</option><option>high</option></select>
+          </label>
+          <label class="wide">Reason <input id="m-reason" maxlength="500" /></label>
+          <button type="submit" class="primary">Submit</button>
+        </form>
+        <p id="manual-msg"></p>
+      </div>
+
+      <div class="card">
+        <h3>My leaves</h3>
+        <table id="my-leaves"><thead><tr><th>#</th><th>Type</th><th>Dates</th><th>Days</th><th>Status</th><th>Source</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <!-- Manager -->
+    <section id="manager-view" class="hidden">
+      <div class="card">
+        <h2>Pending requests</h2>
+        <table id="pending"><thead><tr><th>#</th><th>Employee</th><th>Type</th><th>Dates</th><th>Days</th><th>Urgency</th><th>Source</th><th></th></tr></thead><tbody></tbody></table>
+        <p id="pending-msg" class="muted"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
